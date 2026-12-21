@@ -1,6 +1,6 @@
 # Vehicle Sales Data Explorer
 
-An interactive **Streamlit** app for exploring used-car listing data. The project combines an exploratory data analysis notebook with a web app for inspecting mileage distributions and the relationship between mileage and listing price.
+An interactive **Streamlit** app for exploring used-car listing data. The project combines an exploratory data analysis notebook with a web app for inspecting mileage distributions and advertised prices.
 
 [**Open the live app**](https://vehicles-project-romeu.onrender.com)
 
@@ -8,17 +8,20 @@ An interactive **Streamlit** app for exploring used-car listing data. The projec
 
 - How is mileage distributed across the listings?
 - How does mileage relate to the advertised price?
-- How do these patterns vary across vehicle types and condition categories?
+- How do median prices vary across vehicle types?
+- How do these patterns change when filtering by vehicle type, condition, or price?
 
-The scatter plot helps explore patterns in the data; it does not, by itself, establish that mileage causes a particular price.
+The charts support exploratory analysis; a relationship between two variables does not, by itself, establish causation.
 
 ## Features
 
 - Interactive histogram of vehicle mileage (`odometer`).
 - Interactive scatter plot of mileage versus listing price (`odometer` × `price`).
+- Bar chart comparing median listing price by vehicle type.
 - Filters for vehicle type, condition, and listing price.
-- Summary metrics for the number of matching listings, median price, and median mileage.
-- Preview of filtered records.
+- Summary metrics for matching listings, median price, and median mileage.
+- Explicit handling of missing category labels in filters and charts.
+- Preview and CSV download of filtered records.
 - Exploratory analysis notebook.
 
 ## Tech stack
@@ -78,7 +81,7 @@ The app expects `vehicles_us.csv` to be available in the project root.
 
 ## Data notes
 
-The dataset includes fields such as listing price, model year, model, condition, mileage, transmission, vehicle type, posting date, and days listed. The app converts key numeric columns to numeric types and omits missing values from charts where the necessary fields are not available.
+The dataset includes fields such as listing price, model year, model, condition, mileage, transmission, vehicle type, posting date, and days listed. The app converts key numeric columns to numeric types and omits records with missing values from charts when the relevant fields are required.
 
 ## Ideas for further development
 
