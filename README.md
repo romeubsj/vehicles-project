@@ -1,6 +1,6 @@
 # Vehicle Sales Data Explorer
 
-An interactive **Streamlit** app for exploring used-car listing data. The project combines an exploratory data analysis notebook with a web app for inspecting mileage distributions and advertised prices.
+An interactive **Streamlit** app for exploring used-car listing data. The project combines reproducible exploratory data analysis with a web app for inspecting mileage distributions and advertised prices.
 
 [**Open the live app**](https://vehicles-project-romeu.onrender.com)
 
@@ -8,8 +8,8 @@ An interactive **Streamlit** app for exploring used-car listing data. The projec
 
 - How is mileage distributed across the listings?
 - How does mileage relate to the advertised price?
-- How do median prices vary across vehicle types?
-- How do these patterns change when filtering by vehicle type, condition, or price?
+- How do median prices vary across vehicle types and condition categories?
+- How do these patterns change when applying filters?
 
 The charts support exploratory analysis; a relationship between two variables does not, by itself, establish causation.
 
@@ -22,7 +22,7 @@ The charts support exploratory analysis; a relationship between two variables do
 - Summary metrics for matching listings, median price, and median mileage.
 - Explicit handling of missing category labels in filters and charts.
 - Preview and CSV download of filtered records.
-- Exploratory analysis notebook.
+- Reproducible notebook for data-quality checks, descriptive statistics, group comparisons, and correlation analysis.
 
 ## Tech stack
 
@@ -30,17 +30,24 @@ The charts support exploratory analysis; a relationship between two variables do
 - **Pandas** — loading and working with tabular data
 - **Plotly Express** — interactive charts
 - **Streamlit** — web application
+- **Jupyter Notebook** — exploratory analysis
 
 ## Repository structure
 
 ```text
 vehicles-project/
-├── app.py                 # Streamlit application
-├── vehicles_us.csv        # Vehicle listing dataset
-├── requirements.txt       # Python dependencies
+├── app.py
+├── vehicles_us.csv
+├── requirements.txt
 └── notebooks/
-    └── EDA.ipynb          # Exploratory data analysis
+    ├── EDA.ipynb
+    └── portfolio_analysis.ipynb
 ```
+
+- `app.py`: Streamlit application.
+- `vehicles_us.csv`: vehicle listing dataset.
+- `notebooks/portfolio_analysis.ipynb`: clean, reproducible exploratory analysis.
+- `notebooks/EDA.ipynb`: original exploratory notebook.
 
 ## Run locally
 
@@ -83,12 +90,12 @@ The app expects `vehicles_us.csv` to be available in the project root.
 
 The dataset includes fields such as listing price, model year, model, condition, mileage, transmission, vehicle type, posting date, and days listed. The app converts key numeric columns to numeric types and omits records with missing values from charts when the relevant fields are required.
 
-## Ideas for further development
+## Further improvements
 
-- Add a dedicated data-quality section with missing-value summaries.
-- Expand the notebook to communicate the main findings with clear, evidence-based conclusions.
-- Add screenshots of the app for a quick preview on GitHub.
+- Add a dedicated data-quality view to the app.
+- Add screenshots for a quick visual preview on GitHub.
 - Add automated checks for data loading and chart preparation.
+- Document evidence-based findings after reviewing the notebook outputs.
 
 ---
 
