@@ -1,26 +1,25 @@
 # Vehicle Sales Data Explorer
 
-An interactive **Streamlit** app for exploring used-car listing data. The project combines an exploratory data analysis notebook with a lightweight web app that lets users inspect mileage distributions and the relationship between mileage and listing price.
+An interactive **Streamlit** app for exploring used-car listing data. The project combines an exploratory data analysis notebook with a web app for inspecting mileage distributions and the relationship between mileage and listing price.
 
 [**Open the live app**](https://vehicles-project-romeu.onrender.com)
 
-## Overview
+## Project questions
 
-The goal is to make a vehicle-advertisement dataset easier to explore through interactive visualizations.
-
-The current app focuses on two questions:
-
-- How is vehicle mileage distributed across the listings?
+- How is mileage distributed across the listings?
 - How does mileage relate to the advertised price?
+- How do these patterns vary across vehicle types and condition categories?
 
 The scatter plot helps explore patterns in the data; it does not, by itself, establish that mileage causes a particular price.
 
 ## Features
 
-- Interactive histogram of vehicle mileage (\`odometer\`).
-- Interactive scatter plot of mileage versus listing price (\`odometer\` × \`price\`).
-- Exploratory analysis notebook with the project workflow.
-- Web deployment using Streamlit.
+- Interactive histogram of vehicle mileage (`odometer`).
+- Interactive scatter plot of mileage versus listing price (`odometer` × `price`).
+- Filters for vehicle type, condition, and listing price.
+- Summary metrics for the number of matching listings, median price, and median mileage.
+- Preview of filtered records.
+- Exploratory analysis notebook.
 
 ## Tech stack
 
@@ -31,59 +30,63 @@ The scatter plot helps explore patterns in the data; it does not, by itself, est
 
 ## Repository structure
 
-\`\`\`text
+```text
 vehicles-project/
 ├── app.py                 # Streamlit application
 ├── vehicles_us.csv        # Vehicle listing dataset
 ├── requirements.txt       # Python dependencies
 └── notebooks/
     └── EDA.ipynb          # Exploratory data analysis
-\`\`\`
+```
 
 ## Run locally
 
 1. Clone the repository and move into the project directory:
 
-   \`\`\`bash
+   ```bash
    git clone https://github.com/romeubsj/vehicles-project.git
    cd vehicles-project
-   \`\`\`
+   ```
 
 2. Create and activate a virtual environment:
 
    **Windows (PowerShell)**
-   \`\`\`powershell
+   ```powershell
    python -m venv .venv
-   .venv\\Scripts\\Activate.ps1
-   \`\`\`
+   .venv\Scripts\Activate.ps1
+   ```
 
    **macOS / Linux**
-   \`\`\`bash
+   ```bash
    python -m venv .venv
    source .venv/bin/activate
-   \`\`\`
+   ```
 
 3. Install the dependencies:
 
-   \`\`\`bash
+   ```bash
    pip install -r requirements.txt
-   \`\`\`
+   ```
 
 4. Start the app from the repository root:
 
-   \`\`\`bash
+   ```bash
    streamlit run app.py
-   \`\`\`
+   ```
 
-The app expects \`vehicles_us.csv\` to be available in the project root.
+The app expects `vehicles_us.csv` to be available in the project root.
 
-## Next steps
+## Data notes
 
-- Add filters so users can focus on specific types of vehicles.
-- Display summary metrics and handle missing values explicitly.
-- Expand the visual analysis and document the main findings from the notebook.
-- Add screenshots of the app to make the project easier to preview on GitHub.
+The dataset includes fields such as listing price, model year, model, condition, mileage, transmission, vehicle type, posting date, and days listed. The app converts key numeric columns to numeric types and omits missing values from charts where the necessary fields are not available.
+
+## Ideas for further development
+
+- Add a dedicated data-quality section with missing-value summaries.
+- Expand the notebook to communicate the main findings with clear, evidence-based conclusions.
+- Add screenshots of the app for a quick preview on GitHub.
+- Add automated checks for data loading and chart preparation.
 
 ---
 
-This project was created as a practical exercise in exploratory data analysis and interactive data visualization.
+This project demonstrates practical skills in exploratory data analysis and interactive data visualization.
