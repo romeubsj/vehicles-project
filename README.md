@@ -90,6 +90,10 @@ The app expects `vehicles_us.csv` to be available in the project root.
 
 The dataset includes fields such as listing price, model year, model, condition, mileage, transmission, vehicle type, posting date, and days listed. The app converts key numeric columns to numeric types and omits records with missing values from charts when the relevant fields are required.
 
+## Related project
+
+Explore the [Chicago Taxi Market Analysis — Zuber](https://github.com/romeubsj/zuber-chicago-analysis) for a complementary case study focused on SQL queries, web scraping, exploratory analysis, and statistical hypothesis testing.
+
 ## Further improvements
 
 - Add a dedicated data-quality view to the app.
