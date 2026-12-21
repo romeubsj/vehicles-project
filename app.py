@@ -19,7 +19,14 @@ def load_data(path: Path) -> pd.DataFrame:
     """Load the vehicle dataset and normalize numeric columns."""
     data = pd.read_csv(path)
 
-    for column in ["price", "odometer", "model_year", "cylinders", "days_listed"]:
+    numeric_columns = [
+        "price",
+        "odometer",
+        "model_year",
+        "cylinders",
+        "days_listed",
+    ]
+    for column in numeric_columns:
         if column in data.columns:
             data[column] = pd.to_numeric(data[column], errors="coerce")
 
@@ -33,9 +40,7 @@ st.write(
 )
 
 if not DATA_PATH.exists():
-    st.error(
-        "Dataset not found. Make sure vehicles_us.csv is in the project root."
-    )
+    st.error("Dataset not found. Make sure vehicles_us.csv is in the project root.")
     st.stop()
 
 try:
@@ -53,32 +58,33 @@ if missing_columns:
     st.stop()
 
 st.sidebar.header("Filters")
-
 filtered_data = car_data.copy()
 
-# Filter by vehicle type when the column is available.
+# Represent missing categories explicitly so selecting all values does not
+# silently remove records with missing vehicle type or condition.
 if "type" in filtered_data.columns:
-    vehicle_types = sorted(filtered_data["type"].dropna().astype(str).unique())
+    type_values = filtered_data["type"].fillna("Unknown / missing").astype(str)
+    vehicle_types = sorted(type_values.unique())
     selected_types = st.sidebar.multiselect(
         "Vehicle type",
         options=vehicle_types,
         default=vehicle_types,
     )
-    filtered_data = filtered_data[filtered_data["type"].astype(str).isin(selected_types)]
+    filtered_data = filtered_data[type_values.isin(selected_types)]
 
-# Filter by listing condition when the column is available.
 if "condition" in filtered_data.columns:
-    conditions = sorted(filtered_data["condition"].dropna().astype(str).unique())
+    condition_values = (
+        filtered_data["condition"].fillna("Unknown / missing").astype(str)
+    )
+    conditions = sorted(condition_values.unique())
     selected_conditions = st.sidebar.multiselect(
         "Vehicle condition",
         options=conditions,
         default=conditions,
     )
-    filtered_data = filtered_data[
-        filtered_data["condition"].astype(str).isin(selected_conditions)
-    ]
+    filtered_data = filtered_data[condition_values.isin(selected_conditions)]
 
-# Price range slider uses records with a known price to establish its bounds.
+# Let users narrow the listings by advertised price.
 valid_prices = filtered_data["price"].dropna()
 if not valid_prices.empty:
     price_min = int(valid_prices.min())
@@ -100,7 +106,9 @@ if not valid_prices.empty:
         ]
 
 if filtered_data.empty:
-    st.warning("No listings match the selected filters. Adjust the filters in the sidebar.")
+    st.warning(
+        "No listings match the selected filters. Adjust the filters in the sidebar."
+    )
     st.stop()
 
 priced_data = filtered_data.dropna(subset=["price"])
@@ -164,8 +172,11 @@ with chart_right:
             ],
             "title": "Explore the relationship between mileage and price",
         }
+
         if "type" in scatter_data.columns:
-            fig_scatter = px.scatter(scatter_data, color="type", **scatter_options)
+            plot_data = scatter_data.copy()
+            plot_data["type"] = plot_data["type"].fillna("Unknown / missing")
+            fig_scatter = px.scatter(plot_data, color="type", **scatter_options)
         else:
             fig_scatter = px.scatter(scatter_data, **scatter_options)
 
@@ -176,11 +187,42 @@ with chart_right:
         )
         st.plotly_chart(fig_scatter, use_container_width=True)
 
+if "type" in priced_data.columns and not priced_data.empty:
+    st.subheader("Median listing price by vehicle type")
+    price_by_type = priced_data.assign(
+        vehicle_type=priced_data["type"].fillna("Unknown / missing").astype(str)
+    ).groupby("vehicle_type", as_index=False)["price"].median()
+    price_by_type = price_by_type.sort_values("price", ascending=False)
+
+    fig_type_price = px.bar(
+        price_by_type,
+        x="vehicle_type",
+        y="price",
+        labels={
+            "vehicle_type": "Vehicle type",
+            "price": "Median listing price (USD)",
+        },
+        title="Compare median advertised prices across vehicle types",
+    )
+    fig_type_price.update_layout(
+        xaxis_title="Vehicle type",
+        yaxis_title="Median listing price (USD)",
+    )
+    st.plotly_chart(fig_type_price, use_container_width=True)
+
 with st.expander("Preview filtered data"):
     st.caption(
-        "Missing values are left out of each chart where the relevant field is required."
+        "The table previews up to 100 filtered records. Charts omit records that "
+        "lack values for the fields required by each visualization."
     )
     st.dataframe(filtered_data.head(100), use_container_width=True)
+
+st.download_button(
+    label="Download filtered data (CSV)",
+    data=filtered_data.to_csv(index=False).encode("utf-8"),
+    file_name="filtered_vehicle_listings.csv",
+    mime="text/csv",
+)
 
 st.caption(
     "This app supports exploratory analysis. A relationship shown in a chart does not "
